@@ -58,7 +58,7 @@ env:
   VERIFY_CACHE_BUCKET: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('ref-{0}', github.ref_name) }}
   # mab-xyz/verity fork: PRs start warm from the `ours` cache.
   VERIFY_MAIN_CACHE_BUCKET: ref-ours
-  TURBO_LEAN_COMMIT: 4e01cdb752db64e05dbf899e01ad65d8633d7c47 # main 2026-12-01 (#576 merge)
+  TURBO_LEAN_COMMIT: 9d4a22d2ed82c4808443a514bb1cd1edd21a6a51 # Th0rgal/turbo-lean#582 head (unmerged; main 4e01cdb7 + stale-imports fix)
 
 jobs:
   turbo-lean-verify:
@@ -113,7 +113,7 @@ jobs:
         run: python3 scripts/generate_print_axioms.py
 
       - name: Run turbo-lean CAS Import, Shard Check & GDSF GC
-        uses: Th0rgal/turbo-lean@4e01cdb752db64e05dbf899e01ad65d8633d7c47 # main 2026-12-01 (#576 merge)
+        uses: Th0rgal/turbo-lean@9d4a22d2ed82c4808443a514bb1cd1edd21a6a51 # Th0rgal/turbo-lean#582 head (unmerged; main 4e01cdb7 + stale-imports fix)
         with:
           project-dir: "."
           command: "check"
