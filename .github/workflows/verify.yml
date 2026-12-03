@@ -8,7 +8,8 @@ on:
   # force_full_run. Unlike the cron it shares main's push concurrency group, so
   # a push to main cancels it: start it in a quiet window.
   push:
-    branches: [main]
+    # `ours`: the mab-xyz/verity fork's default branch (fork-only change).
+    branches: [main, ours]
     paths:
       - '.github/actions/**'
       - '.github/ISSUE_TEMPLATE/**'
