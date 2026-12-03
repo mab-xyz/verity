@@ -11,6 +11,20 @@ bytecode through a compiler whose layers are themselves proved.
 Documentation: [veritylang.com](https://veritylang.com) · Paper:
 [verity.pdf](https://lfglabs.dev/papers/verity.pdf) · MIT licensed.
 
+## About this fork (`mab-xyz/verity`, branch `ours`)
+
+`ours` is upstream [`lfglabs-dev/verity`](https://github.com/lfglabs-dev/verity)
+`main` plus fork-only CI commits (`ci(fork): …`), nothing else. Fixes and features
+go upstream as PRs and reach `ours` when it is rebuilt on upstream `main`. The
+previous `ours`, which carried unsubmitted features (coinbase, `returnReturndata`,
+`BytesN` mapping keys), is tag `ours-pre-rebuild-2026-12-02`.
+
+Fork-only CI: `verify.yml` runs on pushes to `ours` (a push never cancels the
+previous push's run) and on PRs, which start warm from the `ours` cache. Jobs run on
+self-hosted runners on repairnator: `repairnator-verity` (`build`, `build-medium`,
+`build-heavy`, and upstream's `lean-{4,8,16}vcpu-ubuntu-2604` labels) and
+`repairnator-verity-fast` (`fastlane`).
+
 ## Guarantees
 
 - **Layer 1** (DSL → `CompilationModel`): per-contract bridge theorems.
