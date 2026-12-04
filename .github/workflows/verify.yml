@@ -1656,7 +1656,7 @@ jobs:
 
   compiler-regressions:
     runs-on: lean-8vcpu-ubuntu-2604
-    timeout-minutes: 200
+    timeout-minutes: 300
     needs: [changes, checks, build, build-compiler-binaries]
     # ~2 runner-hours: main pushes, nightly, dispatch, or PRs labelled ci:full.
     if: needs.checks.result == 'success' && needs.build.result == 'success' && needs.build-compiler-binaries.result == 'success' && needs.changes.outputs.compiler == 'true' && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full'))
@@ -1749,9 +1749,10 @@ jobs:
 
       - name: Stateful Solidity instrument checks
         # Every check runs to the end and failures are reported together.
-        timeout-minutes: 120
+        # Fork runner: the 240 checks need about 180 minutes 6-wide.
+        timeout-minutes: 240
         run: |
-          # 46 independent checks, ~90 minutes back to back; run them 6-wide.
+          # 240 independent checks; run them 6-wide.
           scripts/check_solidity_differential.sh --stateful --cases 64 --seed 2449 --jobs 6 --output .lake/import-differential/stateful
 
       - name: Extended Solidity slice campaigns

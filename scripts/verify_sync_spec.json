@@ -278,7 +278,7 @@
     "build-compiler-binaries": 360,
     "route-compiler": 5,
     "compiler-audits": 45,
-    "compiler-regressions": 200,
+    "compiler-regressions": 300,
     "lean-profile": 45,
     "foundry-gas-calibration": 15,
     "foundry": 45,
