@@ -1850,7 +1850,7 @@ jobs:
 
   compiler-regressions:
     runs-on: lean-auto-min8c-max16c-max32g-ubuntu-2604
-    timeout-minutes: 200
+    timeout-minutes: 300
     needs: [changes, checks, build, build-compiler-binaries]
     # ~2 runner-hours: main pushes, nightly, dispatch, or PRs labelled ci:full.
     if: needs.checks.result == 'success' && needs.build.result == 'success' && needs.build-compiler-binaries.result == 'success' && needs.changes.outputs.compiler == 'true' && (github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'ci:full'))
@@ -1951,7 +1951,8 @@ jobs:
 
       - name: Stateful Solidity instrument checks
         # Every check runs to the end and failures are reported together.
-        timeout-minutes: 120
+        # Fork runner: the 240 checks need about 180 minutes 6-wide.
+        timeout-minutes: 240
         run: |
           # 46 independent checks; scale concurrency with vCPUs (up to 10 on 16-vCPU VMs).
           stateful_jobs=$(( $(nproc) / 2 + 2 ))
