@@ -52,7 +52,8 @@ concurrency:
 
 env:
   VERIFY_CACHE_BUCKET: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('ref-{0}', github.ref_name) }}
-  VERIFY_MAIN_CACHE_BUCKET: ref-main
+  # mab-xyz/verity fork: PRs start warm from the `ours` cache.
+  VERIFY_MAIN_CACHE_BUCKET: ref-ours
   TURBO_LEAN_COMMIT: a12eab728b13933fe64d055145c47074330ed6ba # main (#751 fast-local/--audit, #757 #710 CLI exclude, #758 dep-cone & local CAS, #759 negative controls, #760 TLCP v1 cone pack shards, #762 CAS 5xx retry)
 
 jobs:

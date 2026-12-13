@@ -87,7 +87,8 @@ env:
   VERIFY_USE_STICKY_DISKS: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.clean_build)) && 'false' || 'true' }}
   VERIFY_DISABLE_LAKE_CACHE_RESTORE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.clean_build)) && 'true' || 'false' }}
   VERIFY_CACHE_BUCKET: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('ref-{0}', github.ref_name) }}
-  VERIFY_MAIN_CACHE_BUCKET: ref-main
+  # mab-xyz/verity fork: PRs start warm from the `ours` cache (the fork has no `main` runs).
+  VERIFY_MAIN_CACHE_BUCKET: ref-ours
   VERIFY_LOCAL_ARTIFACT_ROOT: /srv/verity-ci-cache/artifacts
   # Runner pools `route-build` / `route-compiler` use when the ROUTE_POOLS
   # repository variable is unset or invalid; format in scripts/ci_route_pools.py.

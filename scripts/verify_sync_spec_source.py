@@ -215,7 +215,7 @@ SPEC = {'check_only_paths': ['.github/workflows/**',
                            'VERIFY_USE_STICKY_DISKS': "${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.clean_build)) && 'false' || 'true' }}",
                            'VERIFY_DISABLE_LAKE_CACHE_RESTORE': "${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.clean_build)) && 'true' || 'false' }}",
                            'VERIFY_CACHE_BUCKET': "${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('ref-{0}', github.ref_name) }}",
-                           'VERIFY_MAIN_CACHE_BUCKET': 'ref-main',
+                           'VERIFY_MAIN_CACHE_BUCKET': 'ref-ours',  # fork
                            'VERIFY_LOCAL_ARTIFACT_ROOT': '/srv/verity-ci-cache/artifacts'},
  'build_compiler_job_names': ['build-compiler-binaries'],
  'expected_step_contracts': {'changes': [{'uses': 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803'},
