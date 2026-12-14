@@ -20,7 +20,8 @@ previous `ours`, which carried unsubmitted features (coinbase, `returnReturndata
 `BytesN` mapping keys), is tag `ours-pre-rebuild-2026-12-02`.
 
 Fork-only CI: `verify.yml` runs on pushes to `ours` and on PRs, which start warm
-from the `ours` cache. Jobs run on self-hosted runners on repairnator:
+from the `ours` cache. Its build pulls modules and dependency cones from
+upstream's cas.lean.ci index, the only one there. Jobs run on self-hosted runners on repairnator:
 `repairnator-verity` (`build`, `build-medium`, `build-heavy`, and upstream's
 `lean-auto-*-ubuntu-2604` labels `min8c-max16c-max32g`, `max8c-max16g`, `max16c-max24g`,
 `max16c-max32g`) and `repairnator-verity-fast` (`fastlane`).
